@@ -1,0 +1,142 @@
+{
+  "workflow": {
+    "name": "HR Candidate Screening Workflow",
+    "description": "Orchestrates the full candidate screening pipeline: resume analysis, candidate ranking, and Slack notification",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Resumes & Job Criteria",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Screening Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "699a9e4a524b96c0c11e1cd0",
+        "agent_config": {
+          "name": "Screening Coordinator",
+          "description": "Orchestrates the full screening pipeline - routes resumes to analysis, coordinates ranking, and triggers Slack notification. Aggregates final ranked results for display.",
+          "role": "HR screening pipeline orchestrator and coordinator",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "file_output": false,
+          "managed_agents": [
+            "699a9e2667b05aafe1284851",
+            "699a9e2667b05aafe1284853",
+            "699a9e36c668848b72d5fdfe"
+          ]
+        }
+      },
+      {
+        "id": "resume_agent",
+        "type": "Agent",
+        "label": "Resume Analysis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a9e2667b05aafe1284851",
+        "agent_config": {
+          "name": "Resume Analysis Agent",
+          "description": "Parses uploaded PDF resumes, extracts key information (skills, experience, education, certifications), and produces structured candidate profiles for ranking",
+          "role": "Expert resume parser and candidate profile extractor",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "file_output": false,
+          "tools": []
+        }
+      },
+      {
+        "id": "ranking_agent",
+        "type": "Agent",
+        "label": "Candidate Ranking Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a9e2667b05aafe1284853",
+        "agent_config": {
+          "name": "Candidate Ranking Agent",
+          "description": "Scores and ranks all parsed candidate profiles against the provided job requirements, producing a ranked list with match scores and reasoning",
+          "role": "Expert candidate evaluator and ranking specialist",
+          "provider": "google",
+          "model": "gemini-2.5-pro",
+          "temperature": 0.3,
+          "top_p": 1,
+          "file_output": false,
+          "tools": []
+        }
+      },
+      {
+        "id": "slack_agent",
+        "type": "Agent",
+        "label": "Slack Notifier Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699a9e36c668848b72d5fdfe",
+        "agent_config": {
+          "name": "Slack Notifier Agent",
+          "description": "Formats and sends the top-ranked candidates (with scores and summary) to the designated Slack channel",
+          "role": "Slack notification specialist for HR candidate alerts",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "file_output": false,
+          "tools": [
+            {
+              "tool_name": "slack",
+              "tool_source": "composio",
+              "action_names": ["SLACK_LIST_ALL_CHANNELS", "SLACK_CHAT_POST_MESSAGE"],
+              "persist_auth": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Ranked Results",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "resume_agent" },
+      { "source": "manager_agent", "target": "ranking_agent" },
+      { "source": "manager_agent", "target": "slack_agent" },
+      { "source": "manager_agent", "target": "output_node" }
+    ]
+  },
+  "agents": {
+    "manager": {
+      "agent_id": "699a9e4a524b96c0c11e1cd0",
+      "name": "Screening Coordinator",
+      "type": "manager",
+      "managed_agents": [
+        "699a9e2667b05aafe1284851",
+        "699a9e2667b05aafe1284853",
+        "699a9e36c668848b72d5fdfe"
+      ]
+    },
+    "sub_agents": [
+      {
+        "agent_id": "699a9e2667b05aafe1284851",
+        "name": "Resume Analysis Agent",
+        "type": "sub_agent",
+        "response_schema_file": "response_schemas/resume_analysis_agent_response.json"
+      },
+      {
+        "agent_id": "699a9e2667b05aafe1284853",
+        "name": "Candidate Ranking Agent",
+        "type": "sub_agent",
+        "response_schema_file": "response_schemas/candidate_ranking_agent_response.json"
+      },
+      {
+        "agent_id": "699a9e36c668848b72d5fdfe",
+        "name": "Slack Notifier Agent",
+        "type": "sub_agent",
+        "response_schema_file": "response_schemas/slack_notifier_agent_response.json"
+      }
+    ]
+  }
+}

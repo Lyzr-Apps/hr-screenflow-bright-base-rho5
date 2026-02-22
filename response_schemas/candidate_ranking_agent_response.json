@@ -1,0 +1,58 @@
+{
+  "agent_name": "Candidate Ranking Agent",
+  "agent_id": "699a9e2667b05aafe1284853",
+  "description": "Scores and ranks all parsed candidate profiles against the provided job requirements, producing a ranked list with match scores and reasoning",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "ranked_candidates": [
+        {
+          "rank": "number",
+          "name": "string",
+          "match_score": "number",
+          "top_matching_skills": [
+            "string"
+          ],
+          "experience_summary": "string",
+          "reasoning": "string",
+          "strengths": [
+            "string"
+          ],
+          "gaps": [
+            "string"
+          ]
+        }
+      ],
+      "job_title": "string",
+      "total_candidates_evaluated": "number",
+      "screening_summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "ranked_candidates": [
+        {
+          "rank": 0,
+          "name": "sample string",
+          "match_score": 0,
+          "top_matching_skills": [
+            "sample string"
+          ],
+          "experience_summary": "sample string",
+          "reasoning": "sample string",
+          "strengths": [
+            "sample string"
+          ],
+          "gaps": [
+            "sample string"
+          ]
+        }
+      ],
+      "job_title": "sample string",
+      "total_candidates_evaluated": 0,
+      "screening_summary": "sample string"
+    }
+  }
+}

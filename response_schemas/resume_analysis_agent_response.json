@@ -1,0 +1,68 @@
+{
+  "agent_name": "Resume Analysis Agent",
+  "agent_id": "699a9e2667b05aafe1284851",
+  "description": "Parses uploaded PDF resumes, extracts key information (skills, experience, education, certifications), and produces structured candidate profiles for ranking",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "candidates": [
+        {
+          "name": "string",
+          "email": "string",
+          "phone": "string",
+          "skills": [
+            "string"
+          ],
+          "years_of_experience": "string",
+          "education": [
+            {
+              "degree": "string",
+              "institution": "string"
+            }
+          ],
+          "certifications": [
+            "string"
+          ],
+          "work_history_summary": "string",
+          "key_highlights": [
+            "string"
+          ]
+        }
+      ],
+      "total_candidates_parsed": "number",
+      "parsing_notes": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "candidates": [
+        {
+          "name": "sample string",
+          "email": "sample string",
+          "phone": "sample string",
+          "skills": [
+            "sample string"
+          ],
+          "years_of_experience": "sample string",
+          "education": [
+            {
+              "degree": "sample string",
+              "institution": "sample string"
+            }
+          ],
+          "certifications": [
+            "sample string"
+          ],
+          "work_history_summary": "sample string",
+          "key_highlights": [
+            "sample string"
+          ]
+        }
+      ],
+      "total_candidates_parsed": 0,
+      "parsing_notes": "sample string"
+    }
+  }
+}

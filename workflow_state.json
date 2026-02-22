@@ -1,0 +1,30 @@
+{
+  "workflow_name": "HR Candidate Screening Workflow",
+  "created_at": "2026-02-22",
+  "agent_ids": {
+    "screening_coordinator": "699a9e4a524b96c0c11e1cd0",
+    "resume_analysis_agent": "699a9e2667b05aafe1284851",
+    "candidate_ranking_agent": "699a9e2667b05aafe1284853",
+    "slack_notifier_agent": "699a9e36c668848b72d5fdfe"
+  },
+  "manager_agent_id": "699a9e4a524b96c0c11e1cd0",
+  "sub_agent_ids": [
+    "699a9e2667b05aafe1284851",
+    "699a9e2667b05aafe1284853",
+    "699a9e36c668848b72d5fdfe"
+  ],
+  "response_schemas": {
+    "resume_analysis_agent": "response_schemas/resume_analysis_agent_response.json",
+    "candidate_ranking_agent": "response_schemas/candidate_ranking_agent_response.json",
+    "slack_notifier_agent": "response_schemas/slack_notifier_agent_response.json",
+    "screening_coordinator": "response_schemas/screening_coordinator_response.json"
+  },
+  "tools": {
+    "slack_notifier_agent": {
+      "tool_name": "slack",
+      "tool_source": "composio",
+      "action_names": ["SLACK_LIST_ALL_CHANNELS", "SLACK_CHAT_POST_MESSAGE"]
+    }
+  },
+  "status": "complete"
+}

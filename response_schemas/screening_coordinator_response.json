@@ -1,0 +1,100 @@
+{
+  "agent_name": "Screening Coordinator",
+  "agent_id": "699a9e4a524b96c0c11e1cd0",
+  "description": "Orchestrates the full screening pipeline \u2014 routes resumes to analysis, coordinates ranking, and triggers Slack notification. Aggregates final ranked results for display.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "ranked_candidates": [
+        {
+          "rank": "number",
+          "name": "string",
+          "match_score": "number",
+          "top_matching_skills": [
+            "string"
+          ],
+          "experience_summary": "string",
+          "reasoning": "string",
+          "strengths": [
+            "string"
+          ],
+          "gaps": [
+            "string"
+          ],
+          "email": "string",
+          "phone": "string",
+          "education": [
+            {
+              "degree": "string",
+              "institution": "string"
+            }
+          ],
+          "certifications": [
+            "string"
+          ]
+        }
+      ],
+      "job_title": "string",
+      "total_candidates": "number",
+      "screening_summary": "string",
+      "slack_notification": {
+        "notification_sent": "boolean",
+        "channel_name": "string",
+        "candidates_notified": "number"
+      },
+      "pipeline_status": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "ranked_candidates": [
+        {
+          "rank": 0,
+          "name": "sample string",
+          "match_score": 0,
+          "top_matching_skills": [
+            "sample string"
+          ],
+          "experience_summary": "sample string",
+          "reasoning": "sample string",
+          "strengths": [
+            "sample string"
+          ],
+          "gaps": [
+            "sample string"
+          ],
+          "email": "sample string",
+          "phone": "sample string",
+          "education": [
+            {
+              "degree": "sample string",
+              "institution": "sample string"
+            }
+          ],
+          "certifications": [
+            "sample string"
+          ]
+        }
+      ],
+      "job_title": "sample string",
+      "total_candidates": 0,
+      "screening_summary": "sample string",
+      "slack_notification": {
+        "notification_sent": false,
+        "channel_name": "sample string",
+        "candidates_notified": 0
+      },
+      "pipeline_status": "sample string"
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
